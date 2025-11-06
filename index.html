@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KIVIC e-commerce | SaaS para PYMES</title>
+  <meta name="description" content="Plataforma SaaS modular sin código para crear tiendas virtuales profesionales con hosting, dominio y chatbot incluidos.">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" />
+
+  <!-- Animaciones -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-theme="light">
+
+  <!-- DRAWER TOGGLE -->
+  <div class="drawer-toggle" onclick="toggleDrawer()">
+    <i class="fas fa-bars"></i>
+  </div>
+
+  <!-- DRAWER MÓVIL -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h3>KIVIC</h3>
+      <div class="drawer-close" onclick="toggleDrawer()">X</div>
+    </div>
+    <div class="drawer-nav">
+      <a href="#inicio" onclick="toggleDrawer()">Inicio</a>
+      <a href="#quienes" onclick="toggleDrawer()">¿Quiénes Somos?</a>
+      <a href="#objetivo" onclick="toggleDrawer()">Objetivo</a>
+      <a href="#servicios" onclick="toggleDrawer()">Servicios</a>
+      <a href="#proveedores" onclick="toggleDrawer()">Proveedores</a>
+      <a href="#sellos" onclick="toggleDrawer()">Sellos</a>
+      <a href="#clientes" onclick="toggleDrawer()">Clientes</a>
+      <a href="#testimonio" onclick="toggleDrawer()">Testimonio</a>
+      <a href="#contacto" onclick="toggleDrawer()">Contacto</a>
+      <a href="#socios" onclick="toggleDrawer()">Socios</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <div class="logo-nav">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#00d4ff" stroke-width="4"/>
+          <path d="M30 40 L45 55 L55 45 L70 60" stroke="#00d4ff" stroke-width="4" fill="none"/>
+          <circle cx="50" cy="50" r="18" fill="#00d4ff"/>
+        </svg>
+        PORTAFOLIO KIVIC E-COMMERCE
+      </div>
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#clientes">Clientes</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#preguntas Frecuentes">FAQ</a>
+
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div class="lang-toggle">
+          <button class="active" onclick="setLang('es')">ES</button>
+          <button onclick="setLang('en')">EN</button>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()" title="Cambiar tema">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- WHATSAPP FLOAT -->
+  <div class="whatsapp-float" onclick="toggleWhatsApp()">
+    <i class="fab fa-whatsapp"></i>
+  </div>
+
+  <!-- WHATSAPP MODAL -->
+  <div class="whatsapp-modal" id="whatsappModal">
+    <div class="whatsapp-header">
+      <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Soporte">
+      <div>
+        <div style="font-weight:600;">Soporte KIVIC</div>
+        <small>Respuesta en menos de 2 min</small>
+      </div>
+    </div>
+    <div class="whatsapp-body">
+      <div class="whatsapp-message">
+        ¡Hola! ¿En qué puedo ayudarte hoy? Estoy aquí para resolver tus dudas sobre KIVIC.
+      </div>
+    </div>
+    <div class="whatsapp-input">
+      <input type="text" placeholder="Escribe un mensaje..." id="whatsappInput" onkeypress="if(event.key==='Enter') sendWhatsApp()">
+      <button onclick="sendWhatsApp()">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <div class="hero-content" data-aos="fade-up">
+        <svg class="hero-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="#00d4ff" stroke-width="4"/>
+          <path d="M30 40 L45 55 L55 45 L70 60" stroke="#00d4ff" stroke-width="4" fill="none"/>
+          <circle cx="50" cy="50" r="18" fill="#00d4ff"/>
+        </svg>
+        <h1 class="hero-title" data-es="Transforma tu negocio con KIVIC" data-en="Transform your business with KIVIC">
+          Transforma tu negocio con KIVIC
+        </h1>
+        <p class="hero-subtitle" data-es="Plataforma SaaS modular sin código para crear tiendas virtuales profesionales con hosting, dominio y chatbot incluidos." data-en="No-code modular SaaS platform to build professional online stores with hosting, domain, and chatbot included.">
+          Plataforma SaaS modular sin código para crear tiendas virtuales profesionales con hosting, dominio y chatbot incluidos.
+        </p>
+        <button class="cta-button" data-es="Prueba Gratis 30 días" data-en="Try Free for 30 Days">
+          Prueba Gratis 30 días <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+<!-- ¿QUIÉNES SOMOS? -->
+<section class="container" id="quienes">
+  <h2 class="section-title" data-es="¿QUIÉNES SOMOS?" data-en="WHO WE ARE?">¿QUIÉNES SOMOS?</h2>
+  <div class="about-grid">
+    
+    <div class="card" data-aos="fade-right">
+      <p class="justificado">
+        Somos una empresa tecnológica especializada en soluciones SaaS para comercio electrónico, pensadas para emprendedores y PYMES que desean crecer sin depender de conocimientos técnicos.
+      </p>
+      <p class="justificado">
+        <span class="highlight">¿Tienes un negocio físico o una idea digital?</span> Nosotros te ayudamos a convertirla en una tienda profesional, segura y escalable. <br>
+        <span class="highlight">En KIVIC,</span> creemos que vender en línea no debería ser complicado.
+      </p>
+     <div class="cta-box" style="margin-top:2rem;">
+        <p><strong>¿Listo para transformar tu negocio?</strong></p>
+        <a href="#contacto" class="btn-primary">Conversemos</a>
+      </div>
+    </div>
+    
+    <div class="card" data-aos="fade-left">
+      <h3 data-es="MISIÓN" data-en="MISSION">MISIÓN</h3>
+      <p class="justificado">
+        Impulsamos la <strong>transformación digital</strong> de emprendedores mediante soluciones modulares de e-commerce que se adaptan a cada etapa de crecimiento. Nuestra misión es empoderarte con autonomía, agilidad y herramientas intuitivas para que tu negocio brille en el mundo digital.
+      </p>
+
+      <h3 data-es="VISIÓN" data-en="VISION" style="margin-top:1.8rem;">VISIÓN</h3>
+      <p class="justificado">
+        Para 2027, queremos ser la <strong>plataforma líder en Colombia</strong> en democratizar el comercio electrónico. ¿Cómo? Ofreciendo tecnología inteligente, accesible y respaldada por una comunidad que cree en el poder de la autonomía digital.
+      </p>
+
+     
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- OBJETIVO -->
+  <section class="container" id="objetivo">
+    <h2 class="section-title" data-es="NUESTRO OBJETIVO" data-en="OUR GOAL">NUESTRO OBJETIVO</h2>
+    <div class="card" data-aos="fade-up">
+      <p>
+        Facilitar la transición al comercio electrónico mediante una solución SaaS intuitiva que permite crear tiendas virtuales completas, seguras y listas para operar en minutos — sin código, con hosting, dominio y soporte incluido.
+      </p>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="container" id="servicios">
+    <h2 class="section-title" data-es="NUESTROS SERVICIOS" data-en="OUR SERVICES">NUESTROS SERVICIOS</h2>
+    <div class="features-grid">
+      <div class="feature-card card" data-aos="fade-up">
+        <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+        <h4>Activación por Etapas</h4>
+        <p>Inicia con catálogo y carrito, luego escala con chatbot, CRM, analíticas y más.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon"><i class="fas fa-scroll"></i></div>
+        <h4>Narrativa Institucional</h4>
+        <p>Espacio dedicado para contar tu historia, valores y conectar emocionalmente con tus clientes.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon"><i class="fas fa-robot"></i></div>
+        <h4>Chatbot Inteligente</h4>
+        <p>Entrenado para responder sobre productos, envíos, promociones y atención 24/7.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon"><i class="fas fa-globe"></i></div>
+        <h4>Hosting y Dominio</h4>
+        <p>Incluidos y gestionados. Sin contratos externos ni complicaciones técnicas.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon"><i class="fas fa-tools"></i></div>
+        <h4>Panel Sin Código</h4>
+        <p>Interfaz visual intuitiva para editar, personalizar y lanzar tu tienda en minutos.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon"><i class="fas fa-boxes"></i></div>
+        <h4>Gestión de Productos e Inventario</h4>
+        <p>Control total de stock, variantes, precios y carga masiva vía Excel o CSV.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="600">
+        <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+        <h4>Pasarelas de Pago Integradas</h4>
+        <p>PayU, Mercado Pago, Stripe, Wompi. Pagos con tarjeta, transferencia o contra entrega.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="700">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <h4>Soporte Técnico y Capacitación</h4>
+        <p>Guías paso a paso, asistencia por chat/correo y formación para tu equipo.</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="800">
+        <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+        <h4>Servicios Complementarios</h4>
+        <p>Branding, SEO, email marketing, integración con redes sociales y más.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROVEEDORES -->
+  <section class="container" id="proveedores">
+    <h2 class="section-title" data-es="NUESTROS PROVEEDORES" data-en="OUR PROVIDERS">NUESTROS PROVEEDORES</h2>
+    <div class="features-grid">
+      <div class="feature-card card" data-aos="fade-up">
+        <div class="feature-icon"><i class="fas fa-server"></i></div>
+        <h4>Hostinger, GoDaddy, Namecheap</h4>
+        <p>Infraestructura de hosting y dominios</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+        <h4>PayU, Mercado Pago, Wompi</h4>
+        <p>Pasarelas de pago seguras</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon"><i class="fas fa-code"></i></div>
+        <h4>Laravel, Python</h4>
+        <p>Desarrollo backend propio</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon"><i class="fas fa-palette"></i></div>
+        <h4>Figma, Canva</h4>
+        <p>Diseño y branding</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon"><i class="fas fa-bullhorn"></i></div>
+        <h4>Meta Ads, Google Ads</h4>
+        <p>Publicidad digital</p>
+      </div>
+      <div class="feature-card card" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon"><i class="fas fa-comments"></i></div>
+        <h4>Chatbot & CRM</h4>
+        <p>Integración con WhatsApp, Messenger y correo automatizado</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELLOS -->
+  <section class="container" id="sellos">
+    <h2 class="section-title" data-es="SELLOS DE GARANTÍA" data-en="GUARANTEE SEALS">SELLOS DE GARANTÍA</h2>
+    <div class="grid-3">
+      <div class="badge-item card" data-aos="fade-up"><i class="fas fa-gavel"></i><div><strong>Ley 527 de 1999</strong><br>Comercio Electrónico</div></div>
+      <div class="badge-item card" data-aos="fade-up" data-aos-delay="100"><i class="fas fa-shield-alt"></i><div><strong>Ley 1581 de 2012</strong><br>Protección de Datos</div></div>
+      <div class="badge-item card" data-aos="fade-up" data-aos-delay="200"><i class="fas fa-certificate"></i><div><strong>ISO 9001</strong><br>Gestión de Calidad</div></div>
+      <div class="badge-item card" data-aos="fade-up" data-aos-delay="300"><i class="fas fa-lock"></i><div><strong>ISO 27001</strong><br>Seguridad de la Información</div></div>
+    </div>
+  </section>
+
+  <!-- CLIENTES -->
+  <section class="container" id="clientes">
+    <h2 class="section-title" data-es="NUESTROS CLIENTES" data-en="OUR CLIENTS">NUESTROS CLIENTES</h2>
+    <div class="grid-3">
+      <div class="client-item card" data-aos="fade-up"><h4>Tienda Moda Joven</h4><p>Calarcá, Quindío</p></div>
+      <div class="client-item card" data-aos="fade-up" data-aos-delay="100"><h4>Artesanías del Eje</h4><p>Pereira, Risaralda</p></div>
+      <div class="client-item card" data-aos="fade-up" data-aos-delay="200"><h4>Café Orgánico</h4><p>Armenia, Quindío</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO + BANNER + FAQ -->
+  <section class="container" id="testimonio">
+    <div class="testimonial" data-aos="fade-up">
+  <div class="testimonial-content">
+    <p>
+    <strong> Ultima Reseña...</strong><br> <i class="fas fa-quote-left quote-icon"></i> Desde que usamos <strong>KIVIC</strong>, <span class="highlight">triplicamos nuestras ventas en línea</span>. La plataforma es intuitiva, segura y nos permite crecer sin preocuparnos por la tecnología.<i class="fas fa-quote-right quote-icon"></i>
+    </p>
+    
+  </div>
+  <cite class="testimonial-author">Clara Hernández<br><span>Tienda Moda Joven – Emprendedora Digital</span></cite>
+</div>
+
+    <div class="banner" data-aos="fade-up" data-aos-delay="100">
+      <h3>
+        Prueba KIVIC GRATIS por 30 días<br>
+        <strong>Transforma tu negocio físico en una tienda virtual profesional</strong>
+      </h3>
+      <form>
+        <input type="email" placeholder="Ingresa tu correo" required>
+        <button type="submit"><i class="fas fa-arrow-right"></i></button>
+      </form>
+    </div>
+
+    <div class="faq" data-aos="fade-up" data-aos-delay="200">
+      <h2 class="section-title" data-es="PREGUNTAS FRECUENTES" data-en="FREQUENTLY ASKED QUESTIONS">PREGUNTAS FRECUENTES</h2>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleAccordion(this)">
+          <span>¿Qué es KIVIC?</span>
+        </div>
+        <div class="faq-content">
+          <p>KIVIC es una plataforma SaaS modular sin código que permite crear tiendas virtuales completas con hosting, dominio, chatbot, pasarelas de pago y soporte técnico incluidos.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleAccordion(this)">
+          <span>¿Necesito saber programación?</span>
+        </div>
+        <div class="faq-content">
+          <p>No. Todo se gestiona desde un panel visual intuitivo. No se requiere código ni conocimientos técnicos.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-header" onclick="toggleAccordion(this)">
+          <span>¿Qué incluye el plan básico?</span>
+        </div>
+        <div class="faq-content">
+          <p>Catálogo de productos, carrito de compras, hosting, dominio .com, SSL y soporte por chat.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+  <div class="faq-header" onclick="toggleAccordion(this)">
+    <span>¿Puedo personalizar el diseño de mi tienda?</span>
+  </div>
+  <div class="faq-content">
+    <p>Sí. Puedes editar colores, tipografías, imágenes y secciones desde el panel visual sin necesidad de código. También puedes integrar tu logo y narrativa institucional.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-header" onclick="toggleAccordion(this)">
+    <span>¿Qué pasarelas de pago están disponibles?</span>
+  </div>
+  <div class="faq-content">
+    <p>Actualmente puedes integrar PayU, Mercado Pago, Stripe y Wompi. Todas permiten pagos con tarjeta, transferencia o contra entrega.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-header" onclick="toggleAccordion(this)">
+    <span>¿Cómo gestiono mi inventario?</span>
+  </div>
+  <div class="faq-content">
+    <p>Desde el panel sin código puedes controlar stock, variantes, precios y realizar carga masiva de productos vía Excel o CSV.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-header" onclick="toggleAccordion(this)">
+    <span>¿La plataforma incluye soporte técnico?</span>
+  </div>
+  <div class="faq-content">
+    <p>Sí. Ofrecemos asistencia por chat y correo, además de guías paso a paso y capacitación para tu equipo.</p>
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-header" onclick="toggleAccordion(this)">
+    <span>¿Puedo contar mi historia como marca?</span>
+  </div>
+  <div class="faq-content">
+    <p>Claro. KIVIC incluye una sección de narrativa institucional donde puedes compartir tu misión, visión, valores y conectar emocionalmente con tus clientes.</p>
+  </div>
+</div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="container" id="contacto">
+    <h2 class="section-title" data-es="CONTÁCTANOS" data-en="CONTACT US">CONTÁCTANOS</h2>
+    <div class="contact-grid">
+      <div class="contact-item" data-aos="fade-up">
+        <i class="fas fa-phone"></i>
+        <div>+57 314 254 2855</div>
+      </div>
+      <div class="contact-item" data-aos="fade-up" data-aos-delay="100">
+        <i class="fas fa-envelope"></i>
+        <div>contacto@kivic.com</div>
+      </div>
+      <div class="contact-item" data-aos="fade-up" data-aos-delay="200">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>Calarcá, Quindío – Colombia</div>
+      </div>
+      <div class="contact-item" data-aos="fade-up" data-aos-delay="300">
+        <i class="fab fa-instagram"></i>
+        <div>@kivic.ecommerce</div>
+      </div>
+    </div>
+  </section>
+
+ <!-- SOCIOS ESTRATÉGICOS -->
+<section class="container" id="socios">
+  <h2 class="section-title" data-es="SOCIOS ESTRATÉGICOS" data-en="STRATEGIC PARTNERS US">
+    SOCIOS ESTRATÉGICOS
+  </h2>
+
+  <div class="team-scroll-container">
+    <div class="team-scroll" id="teamScroll">
+      <!-- Víctor -->
+      <div class="team-card" data-aos="fade-up">
+        <img src="https://www.descripciondepuestos.org/wp-content/uploads/2024/09/P7RYmKKuPkSeLzrIu-IZN.png" alt="Víctor A. Gutiérrez L." class="team-img">
+        <div class="team-info">
+          <h4>Víctor A. Gutiérrez L.</h4>
+          <p>Desarrollador Backend</p>
+        </div>
+      </div>
+
+      <!-- Karen -->
+      <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Karen P. Regino M." class="team-img">
+        <div class="team-info">
+          <h4>Karen P. Regino M.</h4>
+          <p>Diseñadora UX/UI</p>
+        </div>
+      </div>
+
+      <!-- César -->
+      <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://th.bing.com/th/id/R.9b5173f49cb15049966a9f0b172c3215?rik=Uyfsc2x1uW%2brGQ&riu=http%3a%2f%2fwww.simelabs.com%2fwp-content%2fuploads%2f2024%2f09%2f2150040428.jpg&ehk=IUr5xhWQsLBW3opkEmwc39BUZQV4rEmfIHyC3Cz5IiM%3d&risl=&pid=ImgRaw&r=0" alt="César A. Muñoz T." class="team-img">
+        <div class="team-info">
+          <h4>César A. Muñoz T.</h4>
+          <p>Desarrollador Frontend</p>
+        </div>
+      </div>
+
+      <!-- Espacio extra para mejor UX en scroll -->
+      <div class="team-scroll-spacer"></div>
+    </div>
+  </div>
+
+  <!-- Indicador visual de scroll (opcional) -->
+  <div class="scroll-hint">
+    <i class="fas fa-chevron-left"></i>
+    <span data-es="Desliza para ver más" data-en="Swipe to see more">Desliza para ver más</span>
+    <i class="fas fa-chevron-right"></i>
+  </div>
+</section>
+  <!-- FOOTER COMPACTO CENTRADO -->
+<footer class="footer-compact">
+  <div class="container footer-inner">
+    
+    <!-- Texto centrado: Copyright + Dirección + Web -->
+    <div class="footer-text">
+      <p>
+        © 2025 KIVIC | 
+        <span class="footer-address">Calarcá, Quindío, Colombia</span> | 
+        <a href="https://www.kivic.com" target="_blank">kivic.com</a>
+      </p>
+    </div>
+
+    <!-- Redes sociales -->
+    <div class="social-links">
+      <siguenos>Redes Sociales:</siguenos>
+      <a href="https://facebook.com/kivic.ecommerce" target="_blank" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://instagram.com/kivic.ecommerce" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://wa.me/573142542855" target="_blank" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="https://tiktok.com/@kivic.ecommerce" target="_blank" aria-label="TikTok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a href="https://youtube.com/@kivic" target="_blank" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="js/script.js"></script>
+  
+</body>
+</html>
